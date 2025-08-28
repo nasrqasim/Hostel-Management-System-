@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS - Hostels</title>
+    <!--
+        CSS PATHS:
+        This assumes 'hostels.html' is in the 'HTML' folder.
+        '../' goes up one level to the project root, then into the 'CSS' folder.
+    -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/hostels.css">
+    <!-- Google Fonts for 'Inter' -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Main container for the entire dashboard layout -->
+    <div class="dashboard-container">
+        <!-- Top navigation bar -->
+        <header class="navbar">
+            <div class="welcome-message" id="welcomeMessage"></div>
+            <div class="navbar-right">
+                <!-- Search bar for filtering content -->
+                <div class="search-bar">
+                    <input type="text" placeholder="Search..." id="searchBar">
+                </div>
+                <!-- Logout button -->
+                <button class="logout-button" id="logoutButton">Logout</button>
+            </div>
+        </header>
+        
+        <!-- Sidebar navigation -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="hostels.html" class="active">Hostels</a></li>
+                    <li><a href="users.html">Users</a></li>
+                    <li><a href="logs.html">Log/History</a></li>
+                    <li><a href="students.html">Students</a></li>
+                    <li><a href="feeManagement.html">Fee Management</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main content area -->
+        <main class="main-content">
+            <!-- Section to display the list of hostels -->
+            <section class="hostel-list-section">
+                <h2>Our Hostels</h2>
+                <!-- This container will be populated dynamically by JavaScript -->
+                <div class="hostel-cards-container" id="hostelCardsContainer">
+                </div>
+            </section>
+
+            <!-- Section for managing hostels (add/delete) -->
+            <section class="hostel-form-section" id="hostelFormSection">
+                <h2>Manage Hostels</h2>
+                <!-- Form group for entering the hostel name -->
+                <div class="form-group">
+                    <label for="hostelName">Name of Hostel</label>
+                    <input type="text" id="hostelName" placeholder="Enter hostel name">
+                </div>
+                <!-- Form group for selecting the warden, now an input field for manual entry -->
+                <div class="form-group">
+                    <label for="wardenInput">Select User (Warden)</label>
+                    <input type="text" id="wardenInput" placeholder="Enter warden's username">
+                </div>
+                <!-- Form group for uploading an image -->
+                <div class="form-group">
+                    <label for="hostelImage">Upload Image</label>
+                    <input type="file" id="hostelImage" accept="image/*">
+                </div>
+                <!-- Buttons for form actions -->
+                <div class="button-group">
+                    <button id="addHostelBtn" class="action-button add">Add Hostel</button>
+                    <button id="deleteHostelBtn" class="action-button delete">Delete Hostel</button>
+                </div>
+                <!-- Paragraph to display messages (success/error) to the user -->
+                <p id="hostelMessage" class="message"></p>
+            </section>
+        </main>
+    </div>
+    <!-- Modal for delete confirmation -->
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h2>Request Deletion</h2>
+        <div class="form-group">
+            <label for="deleteHostelName">Hostel to Delete</label>
+            <input type="text" id="deleteHostelName" readonly>
+        </div>
+        <div class="form-group">
+            <label for="deleteReason">Reason for Deletion</label>
+            <textarea id="deleteReason" placeholder="Enter reason here..." rows="4"></textarea>
+        </div>
+        <div class="user-info">
+            <p><strong>Your Information:</strong></p>
+            <p><strong>Name:</strong> <span id="deleterName"></span></p>
+            <p><strong>Role:</strong> <span id="deleterRole"></span></p>
+            <p><strong>Contact:</strong> <span id="deleterContact"></span></p>
+            <p><strong>Designation:</strong> <span id="deleterDesignation"></span></p>
+        </div>
+        <div class="button-group">
+            <button id="confirmDeleteBtn" class="action-button delete">Send Request</button>
+            <button id="cancelDeleteBtn" class="action-button cancel">Cancel</button>
+        </div>
+        <p id="deleteModalMessage" class="message"></p>
+      </div>
+    </div>
+    <!--
+        JAVASCRIPT PATH:
+        This path assumes 'hostels.js' is in the 'js' folder,
+        which is a sibling to the 'HTML' folder.
+        The 'type="module"' attribute is important for ES6 modules.
+    -->
+    <script type="module" src="../js/hostel.js"></script>
+</body>
+</html>

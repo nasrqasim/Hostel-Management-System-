@@ -1,0 +1,175 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS - Student Management</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/students.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="navbar">
+            <div class="welcome-message" id="welcomeMessage"></div>
+            <div class="navbar-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search students..." id="searchStudentsInput">
+                </div>
+                <button class="logout-button" id="logoutButton">Logout</button>
+            </div>
+        </header>
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="hostels.html">Hostels</a></li>
+                    <li><a href="users.html">Users</a></li>
+                    <li><a href="logs.html">Log/History</a></li>
+                    <li><a href="students.html" class="active">Students</a></li>
+                    <li><a href="feeManagement.html">Fee Management</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <!-- Add New Student Section -->
+            <section class="add-student-section">
+                <h2>Add New Student</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student's full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fatherName">Father's Name</label>
+                        <input type="text" id="fatherName" placeholder="Enter father's full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registrationNumber">Registration Number</label>
+                        <input type="text" id="registrationNumber" placeholder="e.g., 2K23-CS-98" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="degree">Degree</label>
+                        <select id="degree" required>
+                            <option value="">Select Degree</option>
+                            <option value="Bachelors">Bachelors</option>
+                            <option value="Masters">Masters</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option>Agriculture</option>
+                            <option>Civil Engineering</option>
+                            <option>Marine Science</option>
+                            <option>Geology</option>
+                            <option>Environment Science</option>
+                            <option>Water Resources Management</option>
+                            <option>Computer Science</option>
+                            <option>Economics</option>
+                            <option>Sociology</option>
+                            <option>Political Science</option>
+                            <option>International Relations</option>
+                            <option>Business Administration</option>
+                            <option>English</option>
+                            <option>Islamic Studies</option>
+                            <option>Education</option>
+                            <option>English (Linguistics)</option>
+                            <option>Marine Biology</option>
+                            <option>Marine Fisheries</option>
+                            <option>Biotechnology</option>
+                            <option>Entomology</option>
+                            <option>Horticulture</option>
+                            <option>Plant Pathology</option>
+                            <option>Soil Sciences</option>
+                            <option>Plant Breeding and Genetics</option>
+                            <option>Agronomy</option>
+                            <option>Integrated Water Resources Management</option>
+                            <option>Doctor of Veterinary Medicine</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="semester">Semester</label>
+                        <select id="semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                            <option value="9">Semester 9</option>
+                            <option value="10">Semester 10</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <input type="text" id="district" placeholder="Enter district" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignedHostel">Assigned Hostel</label>
+                        <select id="assignedHostel" required>
+                            <option value="">Select Hostel</option>
+                            <!-- Options will be populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomNumber">Room Number</label>
+                        <input type="text" id="roomNumber" placeholder="e.g., A-101" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hostelFee">Hostel Fee Status</label>
+                        <select id="hostelFee" required>
+                            <option value="pending">Pending</option>
+                            <option value="paid">Paid</option>
+                            <option value="defaulted">Defaulted</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="addStudentBtn" class="action-button add">Add Student</button>
+                    <button type="button" id="updateStudentBtn" class="action-button update" style="display: none;">Update Student</button>
+                </form>
+                <p id="studentMessage" class="message"></p>
+            </section>
+
+            <!-- Student List Section -->
+            <section class="student-list-section">
+                <h2>Manage Students</h2>
+                <div class="controls">
+                    <label for="hostelFilter">Filter by Hostel:</label>
+                    <select id="hostelFilter">
+                        <option value="">All Hostels</option>
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                <div class="students-table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Reg No.</th>
+                                <th>Father's Name</th>
+                                <th>Degree</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th>District</th>
+                                <th>Assigned Hostel</th>
+                                <th>Room No.</th>
+                                <th>Fee Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Student rows will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- JAVASCRIPT PATH: This assumes 'students.js' is in the 'js' folder. -->
+    <script type="module" src="../js/students.js"></script>
+</body>
+</html>

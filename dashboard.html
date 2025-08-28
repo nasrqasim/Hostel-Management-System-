@@ -1,0 +1,99 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS Dashboard</title>
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="navbar">
+            <div class="welcome-message" id="welcomeMessage"></div>
+            <div class="navbar-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search..." id="searchBar">
+                </div>
+                <button class="logout-button" id="logoutButton">Logout</button>
+            </div>
+        </header>
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="hostels.html">Hostels</a></li>
+                    <li><a href="users.html">Users</a></li>
+                    <li><a href="logs.html">Log/History</a></li>
+                    <li><a href="students.html">Students</a></li>
+                    <li><a href="feeManagement.html">Fee Management</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <section class="welcome-section">
+                <h2>Welcome to the Hostel Management System!</h2>
+                <p>This is your central hub for managing all aspects of the university hostels.</p>
+            </section>
+            <section class="stats-section">
+                <h3>System Statistics</h3>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h4>Total Hostels</h4>
+                        <p id="totalHostels">5</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Students</h4>
+                        <p id="totalStudents">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Active Users</h4>
+                        <p id="activeUsers">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Hostels with Vacancies</h4>
+                        <p id="vacantHostels">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Students with Overdue Fees</h4>
+                        <p id="overdueFeesStudents">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-actions-section">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons-container">
+                    <a href="students.html" class="action-button primary">Add New Student</a>
+                    <a href="hostels.html" class="action-button secondary">Manage Hostels</a>
+                    <a href="users.html" class="action-button tertiary">Manage Users</a>
+                    <a href="logs.html" class="action-button info">View Activity Logs</a>
+                </div>
+            </section>
+
+            <section class="recent-activity-section">
+                <h3>Recent Activity</h3>
+                <div class="activity-list" id="recentActivityList">
+                    <div class="activity-item">
+                        <span class="activity-timestamp">2025-05-30 14:30</span>
+                        <span class="activity-description">Student <strong>John Doe</strong> added to YA Magsi Hostel.</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-timestamp">2025-05-29 10:15</span>
+                        <span class="activity-description">Fee for <strong>Jane Smith</strong> (CH#1) marked as Paid.</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-timestamp">2025-05-28 16:00</span>
+                        <span class="activity-description">Hostel <strong>New Block</strong> added by Admin.</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-timestamp">2025-05-27 09:45</span>
+                        <span class="activity-description">User <strong>HingolWardon</strong> updated.</span>
+                    </div>
+                </div>
+                <a href="logs.html" class="view-all-link">View All Activity Logs &rarr;</a>
+            </section>
+        </main>
+    </div>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
